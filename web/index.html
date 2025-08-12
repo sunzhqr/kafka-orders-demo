@@ -1,0 +1,40 @@
+<!-- web/index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Orders Demo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body { font-family: ui-sans-serif, system-ui; margin: 2rem; }
+        .card { max-width: 780px; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 12px; }
+        .row { display: flex; gap: .5rem; }
+        input { flex: 1; padding: .6rem .8rem; border: 1px solid #d1d5db; border-radius: 8px; }
+        button { padding: .6rem 1rem; border-radius: 8px; border: 0; cursor: pointer; }
+        pre { background: #0b1020; color: #e5e7eb; padding: 1rem; border-radius: 8px; overflow:auto; }
+    </style>
+</head>
+<body>
+<h1>Order Viewer</h1>
+<div class="card">
+    <div class="row">
+        <input id="oid" placeholder="Enter order_uid (e.g. b563feb7b2b84b6test)" />
+        <button id="btn">Fetch</button>
+    </div>
+    <div id="out"></div>
+</div>
+
+<script>
+    const out = document.getElementById('out');
+    document.getElementById('btn').onclick = async () => {
+        const id = document.getElementById('oid').value.trim();
+        if (!id) return;
+        out.innerHTML = 'Loading...';
+        const r = await fetch(`/order/${encodeURIComponent(id)}`);
+        if (!r.ok) { out.innerHTML = `<b>Not found</b>`; return; }
+        const j = await r.json();
+        out.innerHTML = `<pre>${JSON.stringify(j, null, 2)}</pre>`;
+    };
+</script>
+</body>
+</html>
